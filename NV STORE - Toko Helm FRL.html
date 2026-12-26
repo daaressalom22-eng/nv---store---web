@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NV STORE - Toko Helm Modern &amp; Berkualitas</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        // Konfigurasi Tailwind CSS dengan palet tema hitam (#0a0a0a / #141414) dan oranye (#f97316 / #ea580c)
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                        },
+                        dark: {
+                            950: '#0a0a0a',
+                            900: '#0a0a0a',
+                            800: '#141414',
+                            700: '#222222',
+                            600: '#333333',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi scrollbar tema hitam & oranye */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f97316;
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-neutral-100 antialiased flex flex-col min-h-screen overflow-x-hidden">
+
+    <!-- Toast Notification Container (Pengganti alert/confirm bawaan browser) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+    <!-- ========================================== -->
+    <!-- NAVBAR                                     -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-40 bg-dark-950/90 backdrop-blur-md border-b border-dark-700 shadow-lg shadow-black/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 gap-3">
+                <!-- Logo Asli NV STORE -->
+                <a href="#beranda" onclick="switchView('store')" class="flex items-center gap-2.5 group shrink-0" aria-label="NV STORE Logo">
+                    <div class="bg-black border border-brand-500/30 rounded-xl px-2 py-1 shadow-md group-hover:border-brand-500 transition-colors flex items-center justify-center">
+                        <img src="NV Store.png" alt="NV STORE Logo" class="brand-logo-img h-10 w-auto object-contain rounded-lg bg-black" onerror="this.onerror=null;this.src='https://placehold.co/160x60/0a0a0a/f97316?text=NV+STORE';" />
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7">
+                    <a href="#beranda" onclick="switchView('store')" class="text-sm font-semibold text-neutral-300 hover:text-brand-500 transition-colors">Beranda</a>
+                    <a href="#katalog" onclick="switchView('store')" class="text-sm font-semibold text-neutral-300 hover:text-brand-500 transition-colors">Katalog Helm</a>
+                    <a href="#testimoni" onclick="switchView('store')" class="text-sm font-semibold text-neutral-300 hover:text-brand-500 transition-colors">Testimoni</a>
+                </nav>
+
+                <!-- Right Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- Shortcut Instagram -->
+                    <a id="nav-ig-link" href="https://instagram.com/nvstore.frl" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center justify-center w-9 h-9 bg-dark-800 hover:bg-dark-700 border border-dark-600 hover:border-brand-500 text-neutral-200 hover:text-brand-500 rounded-xl transition-all active:scale-95" title="Instagram NV STORE" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram text-base"></i>
+                    </a>
+
+                    <!-- Tombol Ubah Logo (Hanya muncul saat Admin Login) -->
+                    <button id="nav-logo-btn" onclick="openLogoModal()" class="hidden items-center gap-1.5 px-3 py-2 bg-dark-800 hover:bg-dark-700 border border-brand-500/40 text-brand-500 text-xs sm:text-sm font-semibold rounded-xl transition-all active:scale-95" title="Ubah Logo">
+                        <i class="fa-solid fa-image"></i>
+                        <span class="hidden lg:inline">Logo</span>
+                    </button>
+
+                    <!-- Tombol Keranjang Multi-Order -->
+                    <button id="nav-cart-btn" onclick="openCartDrawer()" class="relative flex items-center gap-2 px-3 py-2 bg-dark-800 hover:bg-dark-700 border border-dark-600 hover:border-brand-500 text-neutral-200 hover:text-brand-500 text-sm font-semibold rounded-xl shadow-sm transition-all active:scale-95" title="Keranjang Belanja">
+                        <i class="fa-solid fa-cart-shopping text-brand-500"></i>
+                        <span class="hidden lg:inline">Keranjang</span>
+                        <span id="nav-cart-badge" class="hidden absolute -top-2 -right-2 min-w-[20px] h-5 px-1.5 rounded-full bg-brand-500 text-white text-[11px] font-extrabold items-center justify-center shadow-md shadow-brand-500/40">0</span>
+                    </button>
+
+                    <!-- Tombol Order via WhatsApp -->
+                    <button onclick="orderGeneralWhatsApp()" class="flex items-center gap-2 px-3 py-2 sm:px-4 bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold rounded-xl shadow-sm shadow-brand-500/20 transition-all active:scale-95" title="Order via WhatsApp">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span class="hidden sm:inline">WhatsApp</span>
+                    </button>
+
+                    <!-- Tombol Login Admin / Admin Panel -->
+                    <button id="nav-admin-btn" onclick="handleAdminButtonClick()" class="flex items-center gap-1.5 px-3 py-2 bg-dark-800 hover:bg-brand-600 border border-dark-600 hover:border-brand-500 text-neutral-300 hover:text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition-all active:scale-95">
+                        <i class="fa-solid fa-lock text-brand-500" id="nav-admin-icon"></i>
+                        <span class="hidden sm:inline" id="nav-admin-text">Login Admin</span>
+                    </button>
+
+                    <!-- Tombol Logout Admin (Hanya muncul saat Admin Login) -->
+                    <button id="nav-logout-btn" onclick="logoutAdmin()" class="hidden items-center gap-1.5 px-3 py-2 bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-400 text-xs sm:text-sm font-semibold rounded-xl transition-all active:scale-95" title="Logout Admin">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="hidden md:inline">Logout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- MAIN CUSTOMER VIEW                         -->
+    <!-- ========================================== -->
+    <main id="customer-view" class="flex-grow">
+
+        <!-- Hero Section -->
+        <section id="beranda" class="relative overflow-hidden border-b border-dark-700 bg-dark-950">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(249,115,22,0.18),_transparent_45%)] pointer-events-none"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_rgba(234,88,12,0.10),_transparent_40%)] pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-500 text-xs font-bold uppercase tracking-wider mb-5">
+                        <i class="fa-solid fa-helmet-safety"></i>
+                        <span>Bell &bull; Schubert &bull; Shoei</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+                        SELAMAT DATANG DI NV STORE
+                    </h1>
+                    <p class="mt-4 text-base sm:text-lg text-neutral-400 leading-relaxed max-w-2xl">
+                        Pilihan lengkap Helm untuk kebutuhan media FRL dan pastinya dengan harga yang murah kamu sudah bisa mendapatkan helm yang sesuai kenginanmu.
+                    </p>
+                    <div class="mt-7 flex flex-wrap items-center gap-3.5">
+                        <a href="#katalog" class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm rounded-xl shadow-lg shadow-brand-500/25 transition-all active:scale-95">
+                            <i class="fa-solid fa-list"></i>
+                            <span>Lihat Katalog Helm</span>
+                        </a>
+                        <button onclick="orderGeneralWhatsApp()" class="inline-flex items-center gap-2.5 px-5 py-3.5 bg-dark-800 hover:bg-dark-700 border border-dark-600 hover:border-brand-500 text-white font-bold text-sm rounded-xl transition-all active:scale-95">
+                            <i class="fa-brands fa-whatsapp text-brand-500 text-lg"></i>
+                            <span>Order via WhatsApp</span>
+                        </button>
+                        <a id="hero-ig-link" href="https://instagram.com/nvstore.frl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3.5 bg-dark-800 hover:bg-dark-700 border border-dark-600 hover:border-brand-500 text-neutral-200 font-bold text-sm rounded-xl transition-all active:scale-95">
+                            <i class="fa-brands fa-instagram text-brand-500 text-lg"></i>
+                            <span id="hero-ig-label">@nvstore.frl</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Katalog Helm & Harga -->
+        <section id="katalog" class="py-14 sm:py-20 bg-dark-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-500">Koleksi Pilihan</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Katalog Helm</h2>
+                        <p class="text-neutral-400 text-sm mt-2">Pilih helm favorit Anda, tambahkan ke keranjang untuk multi-order atau pesan langsung via WhatsApp.</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                        <!-- Pencarian Katalog Publik -->
+                        <div class="relative w-full sm:w-64">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500 text-xs"></i>
+                            <input type="text" id="public-product-search" oninput="renderProducts()" placeholder="Cari helm..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-dark-800 border border-dark-700 text-white placeholder-neutral-500 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                        <!-- Dynamic Category Filter Pills -->
+                        <div id="category-filters" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- Responsive Product Grid -->
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Diisi dinamis oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimoni Pelanggan -->
+        <section id="testimoni" class="py-14 sm:py-20 bg-dark-950 border-t border-dark-700">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-500">Ulasan Pembeli</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Testimoni Pelanggan</h2>
+                    <p class="text-neutral-400 text-sm mt-2">Ceritakan pengalaman belanja Anda di NV STORE.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                    <!-- Form Tambah Testimoni -->
+                    <div class="bg-dark-800 border border-dark-700 rounded-2xl p-6 shadow-xl">
+                        <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-pen-to-square text-brand-500"></i>
+                            Tulis Testimoni Anda
+                        </h3>
+                        <form id="testimonial-form" onsubmit="submitTestimonial(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-neutral-300 mb-1.5">Nama Anda</label>
+                                <input type="text" id="testi-name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-xl bg-dark-900 border border-dark-600 text-white placeholder-neutral-500 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-neutral-300 mb-1.5">Rating Bintang</label>
+                                <select id="testi-rating" class="w-full px-4 py-2.5 rounded-xl bg-dark-900 border border-dark-600 text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                    <option value="5">&#9733;&#9733;&#9733;&#9733;&#9733; (5/5 - Sangat Puas)</option>
+                                    <option value="4">&#9733;&#9733;&#9733;&#9733;&#9734; (4/5 - Puas)</option>
+                                    <option value="3">&#9733;&#9733;&#9733;&#9734;&#9734; (3/5 - Cukup)</option>
+                                    <option value="2">&#9733;&#9733;&#9734;&#9734;&#9734; (2/5 - Kurang)</option>
+                                    <option value="1">&#9733;&#9734;&#9734;&#9734;&#9734; (1/5 - Buruk)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-neutral-300 mb-1.5">Komentar</label>
+                                <textarea id="testi-comment" rows="3" required placeholder="Bagaimana kualitas helm dan pelayanan kami?" class="w-full px-4 py-2.5 rounded-xl bg-dark-900 border border-dark-600 text-white placeholder-neutral-500 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm rounded-xl shadow-md shadow-brand-500/20 transition-all active:scale-95">
+                                Kirim Testimoni
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Grid Daftar Testimoni -->
+                    <div id="testimonial-grid" class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Diisi dinamis oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- PROTECTED ADMIN PANEL VIEW                 -->
+    <!-- ========================================== -->
+    <section id="admin-view" class="hidden flex-grow py-10 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <!-- Admin Header -->
+            <div class="bg-dark-800 border border-dark-700 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-brand-500 text-xs font-bold uppercase tracking-wider mb-1">
+                        <i class="fa-solid fa-shield-halved"></i> Admin Panel Terkunci
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Dashboard Manajemen NV STORE</h2>
+                    <p class="text-xs text-neutral-400 mt-1">Kelola katalog helm, harga, kategori, logo, shortcut WA/IG, serta testimoni pelanggan.</p>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <button onclick="openProductModal()" class="px-4 py-2.5 bg-brand-500 hover:bg-brand-600 text-white text-xs sm:text-sm font-bold rounded-xl shadow transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> Tambah Katalog
+                    </button>
+                    <button onclick="resetCatalog()" class="px-4 py-2.5 bg-dark-900 hover:bg-dark-700 border border-dark-600 text-neutral-200 text-xs sm:text-sm font-semibold rounded-xl transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-left text-brand-500"></i> Reset Katalog
+                    </button>
+                    <button onclick="logoutAdmin()" class="px-4 py-2.5 bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-400 text-xs sm:text-sm font-bold rounded-xl transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout Admin
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Stats -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-dark-800 border border-dark-700 rounded-2xl p-5 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-neutral-400 uppercase">Total Katalog Helm</p>
+                        <p id="stat-total-products" class="text-3xl font-extrabold text-white mt-1">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/15 text-brand-500 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-helmet-safety"></i>
+                    </div>
+                </div>
+                <div class="bg-dark-800 border border-dark-700 rounded-2xl p-5 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-neutral-400 uppercase">Total Kategori</p>
+                        <p id="stat-total-categories" class="text-3xl font-extrabold text-white mt-1">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/15 text-brand-500 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                </div>
+                <div class="bg-dark-800 border border-dark-700 rounded-2xl p-5 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-neutral-400 uppercase">Total Testimoni</p>
+                        <p id="stat-total-testi" class="text-3xl font-extrabold text-white mt-1">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/15 text-brand-500 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Tab Navigation (4 Tabs) -->
+            <div class="flex flex-wrap gap-2">
+                <button id="tab-btn-products" onclick="switchAdminTab('products')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-500 text-white shadow-sm shadow-brand-500/20 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-box-open"></i> Kelola Katalog &amp; Harga
+                </button>
+                <button id="tab-btn-categories" onclick="switchAdminTab('categories')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-dark-800 text-neutral-300 border border-dark-600 hover:border-brand-500 hover:text-brand-500 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-tags"></i> Kelola Kategori
+                </button>
+                <button id="tab-btn-settings" onclick="switchAdminTab('settings')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-dark-800 text-neutral-300 border border-dark-600 hover:border-brand-500 hover:text-brand-500 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-sliders"></i> Logo &amp; Shortcut (WA / IG)
+                </button>
+                <button id="tab-btn-testimonials" onclick="switchAdminTab('testimonials')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-dark-800 text-neutral-300 border border-dark-600 hover:border-brand-500 hover:text-brand-500 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-star"></i> Kelola Testimoni
+                </button>
+            </div>
+
+            <!-- Tab 1: Kelola Katalog & Harga -->
+            <div id="admin-tab-products" class="bg-dark-800 border border-dark-700 rounded-2xl overflow-hidden shadow-xl">
+                <div class="p-4 sm:p-5 border-b border-dark-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h3 class="font-bold text-white text-base">Daftar Katalog Helm</h3>
+                    <div class="relative w-full sm:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500 text-xs"></i>
+                        <input type="text" id="admin-product-search" oninput="renderAdminDashboard()" placeholder="Cari nama, kategori, atau deskripsi..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-dark-900 border border-dark-600 text-white placeholder-neutral-500 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-dark-950 text-neutral-400 text-xs uppercase border-b border-dark-700">
+                            <tr>
+                                <th class="py-3.5 px-4">Produk</th>
+                                <th class="py-3.5 px-4">Kategori</th>
+                                <th class="py-3.5 px-4">Ubah Harga Cepat</th>
+                                <th class="py-3.5 px-4 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-product-table" class="divide-y divide-dark-700"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab 2: Kelola Kategori -->
+            <div id="admin-tab-categories" class="hidden bg-dark-800 border border-dark-700 rounded-2xl p-6 shadow-xl space-y-6">
+                <div>
+                    <h3 class="font-bold text-white text-lg">Kelola Kategori Helm</h3>
+                    <p class="text-xs text-neutral-400 mt-1">Tambahkan kategori baru atau hapus kategori yang tidak diperlukan. Perubahan langsung muncul di filter katalog dan dropdown produk.</p>
+                </div>
+                <form onsubmit="addCategory(event)" class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="new-category-input" required placeholder="Nama kategori baru (contoh: AGV, Arai, Nolan)" class="flex-grow px-4 py-2.5 rounded-xl bg-dark-900 border border-dark-600 text-white placeholder-neutral-500 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <button type="submit" class="px-6 py-2.5 bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold rounded-xl shadow transition-all flex items-center justify-center gap-2 shrink-0">
+                        <i class="fa-solid fa-plus"></i> Tambah Kategori
+                    </button>
+                </form>
+                <div id="admin-category-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- Tab 3: Logo & Shortcut (WA / IG) -->
+            <div id="admin-tab-settings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Card Logo Management -->
+                <div class="bg-dark-800 border border-dark-700 rounded-2xl p-6 shadow-xl space-y-4">
+                    <div>
+                        <h3 class="font-bold text-white text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-image text-brand-500"></i> Pengaturan Logo Toko
+                        </h3>
+                        <p class="text-xs text-neutral-400 mt-1">Ganti logo yang tampil di navbar, footer, dan modal login admin.</p>
+                    </div>
+                    <div class="flex flex-col items-center justify-center bg-black border border-dark-600 rounded-xl p-5">
+                        <span class="text-[11px] uppercase tracking-wider text-neutral-400 mb-2">Pratinjau Logo Saat Ini</span>
+                        <img src="NV Store.png" alt="NV STORE Logo" class="brand-logo-img h-16 w-auto object-contain bg-black" onerror="this.onerror=null;this.src='https://placehold.co/160x60/0a0a0a/f97316?text=NV+STORE';" />
+                    </div>
+                    <label class="flex flex-col items-center justify-center w-full py-4 px-4 border-2 border-dashed border-dark-600 hover:border-brand-500 rounded-xl bg-dark-900 cursor-pointer transition-colors text-center">
+                        <i class="fa-solid fa-cloud-arrow-up text-2xl text-brand-500 mb-1.5"></i>
+                        <span class="text-xs font-bold text-white">Unggah File Gambar Logo (Maks. 2MB)</span>
+                        <span class="text-[11px] text-neutral-400 mt-0.5">PNG, JPG, WEBP, atau SVG</span>
+                        <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="hidden">
+                    </label>
+                    <div class="flex gap-2">
+                        <input type="text" id="settings-logo-url" placeholder="Atau tempel URL gambar logo..." class="flex-grow px-3.5 py-2 rounded-xl bg-dark-900 border border-dark-600 text-white placeholder-neutral-500 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <button type="button" onclick="applyLogoFromInput('settings-logo-url')" class="px-4 py-2 bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold rounded-xl transition-colors shrink-0">Terapkan</button>
+                    </div>
+                    <button type="button" onclick="resetLogo()" class="w-full py-2.5 bg-dark-900 hover:bg-dark-700 border border-dark-600 text-neutral-300 text-xs font-semibold rounded-xl transition-colors">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset ke Default (NV Store.png)
+                    </button>
+                </div>
+
+                <!-- Card Shortcut WA / IG -->
+                <div class="bg-dark-800 border border-dark-700 rounded-2xl p-6 shadow-xl space-y-4">
+                    <div>
+                        <h3 class="font-bold text-white text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-share-nodes text-brand-500"></i> Pengaturan Shortcut WA &amp; Instagram
+                        </h3>
+                        <p class="text-xs text-neutral-400 mt-1">Simpan nomor WhatsApp dan akun Instagram untuk memperbarui seluruh tombol order &amp; shortcut secara otomatis.</p>
+                    </div>
+                    <form onsubmit="saveStoreSettings(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-neutral-300 mb-1.5">
+                                <i class="fa-brands fa-whatsapp text-brand-500 mr-1"></i> Nomor WhatsApp (Format Internasional)
+                            </label>
+                            <input type="text" id="settings-wa-number" required placeholder="Contoh: 62895385707374" class="w-full px-4 py-2.5 rounded-xl bg-dark-900 border border-dark-600 text-white placeholder-neutral-500 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <p class="text-[11px] text-neutral-500 mt-1">Gunakan awalan 62 tanpa tanda + atau spasi.</p>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-neutral-300 mb-1.5">
+                                <i class="fa-brands fa-instagram text-brand-500 mr-1"></i> Akun / Username atau URL Instagram
+                            </label>
+                            <input type="text" id="settings-ig-handle" required placeholder="Contoh: @nvstore.frl atau https://instagram.com/nvstore.frl" class="w-full px-4 py-2.5 rounded-xl bg-dark-900 border border-dark-600 text-white placeholder-neutral-500 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <p class="text-[11px] text-neutral-500 mt-1">Bisa diisi @username atau link profil lengkap.</p>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm rounded-xl shadow-md shadow-brand-500/20 transition-all active:scale-95">
+                            <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Shortcut WA &amp; IG
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tab 4: Kelola Testimoni -->
+            <div id="admin-tab-testimonials" class="hidden bg-dark-800 border border-dark-700 rounded-2xl overflow-hidden shadow-xl">
+                <div class="p-4 sm:p-5 border-b border-dark-700">
+                    <h3 class="font-bold text-white text-base">Moderasi Testimoni Pelanggan</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-dark-950 text-neutral-400 text-xs uppercase border-b border-dark-700">
+                            <tr>
+                                <th class="py-3.5 px-4">Nama &amp; Tanggal</th>
+                                <th class="py-3.5 px-4">Rating</th>
+                                <th class="py-3.5 px-4">Komentar</th>
+                                <th class="py-3.5 px-4 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-testimonial-table" class="divide-y divide-dark-700"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- FOOTER (Tanpa Ikon TikTok)                 -->
+    <!-- ========================================== -->
+    <footer class="bg-dark-950 border-t border-dark-700 text-neutral-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Brand -->
+                <div class="space-y-4">
+                    <div class="inline-flex bg-black border border-brand-500/30 rounded-xl px-3 py-1.5">
+                        <img src="NV Store.png" alt="NV STORE Logo" class="brand-logo-img h-10 w-auto object-contain bg-black" onerror="this.onerror=null;this.src='https://placehold.co/160x60/0a0a0a/f97316?text=NV+STORE';" />
+                    </div>
+                    <p class="text-sm text-neutral-400 leading-relaxed">
+                        NV STORE menyediakan helm Bell, Schubert, dan Shoei untuk kebutuhan media FRL anda dan pastinya dengan harga terjangkau.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Navigasi Cepat</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#beranda" onclick="switchView('store')" class="hover:text-brand-500 transition-colors">Beranda</a></li>
+                        <li><a href="#katalog" onclick="switchView('store')" class="hover:text-brand-500 transition-colors">Katalog Helm</a></li>
+                        <li><a href="#testimoni" onclick="switchView('store')" class="hover:text-brand-500 transition-colors">Testimoni Pelanggan</a></li>
+                        <li><button onclick="handleAdminButtonClick()" class="hover:text-brand-500 transition-colors" id="footer-admin-text">Login Admin</button></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Social (Dynamic WA & IG, NO TikTok) -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Kontak &amp; Sosial Media</h4>
+                    <p class="text-sm mb-2 flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-brand-500 text-lg"></i>
+                        <span id="footer-wa-display">+62 895-3857-07374</span>
+                    </p>
+                    <p class="text-sm mb-4 flex items-center gap-2">
+                        <i class="fa-brands fa-instagram text-brand-500 text-lg"></i>
+                        <span id="footer-ig-display">@nvstore.frl</span>
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <button onclick="orderGeneralWhatsApp()" class="w-10 h-10 rounded-xl bg-dark-800 border border-dark-700 hover:border-brand-500 hover:text-brand-500 flex items-center justify-center transition-colors" aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </button>
+                        <a id="footer-ig-link" href="https://instagram.com/nvstore.frl" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-dark-800 border border-dark-700 hover:border-brand-500 hover:text-brand-500 flex items-center justify-center transition-colors" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-dark-800 mt-10 pt-6 text-center text-xs text-neutral-500">
+                &copy; 2026 NV STORE. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- SLIDE-OVER: KERANJANG MULTI-ORDER WA       -->
+    <!-- ========================================== -->
+    <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm">
+        <div class="bg-dark-900 border-l border-dark-700 w-full max-w-md h-full flex flex-col shadow-2xl">
+            <div class="bg-dark-950 px-5 py-4 border-b border-dark-700 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-brand-500/15 border border-brand-500/30 text-brand-500 flex items-center justify-center">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base leading-tight">Keranjang Belanja</h3>
+                        <p class="text-[11px] text-neutral-400"><span id="cart-header-count">0</span> item dipilih</p>
+                    </div>
+                </div>
+                <button onclick="closeCartDrawer()" class="text-neutral-400 hover:text-white p-2 rounded-lg hover:bg-dark-800 transition-colors" aria-label="Tutup Keranjang">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div id="cart-items-container" class="flex-grow overflow-y-auto p-5 space-y-3"></div>
+
+            <div class="bg-dark-950 border-t border-dark-700 p-5 space-y-3">
+                <div class="space-y-1.5 text-sm">
+                    <div class="flex items-center justify-between text-neutral-400">
+                        <span>Total Item</span>
+                        <span id="cart-total-items" class="font-semibold text-white">0 pcs</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold text-neutral-300">Total Harga</span>
+                        <span id="cart-total-price" class="text-xl font-extrabold text-brand-500">Rp 0</span>
+                    </div>
+                </div>
+                <button id="cart-checkout-btn" onclick="checkoutCartViaWhatsApp()" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm rounded-xl shadow-lg shadow-brand-500/25 transition-all flex items-center justify-center gap-2 active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Checkout Semua via WhatsApp</span>
+                </button>
+                <button id="cart-clear-btn" onclick="clearCart()" class="w-full py-2.5 bg-dark-800 hover:bg-dark-700 border border-dark-600 text-neutral-300 hover:text-red-400 font-semibold text-xs rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>Kosongkan Keranjang</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: UBAH LOGO (KHUSUS ADMIN)            -->
+    <!-- ========================================== -->
+    <div id="logo-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-dark-800 border border-dark-700 rounded-2xl shadow-2xl max-w-md w-full my-8 overflow-hidden">
+            <div class="bg-dark-950 px-6 py-4 text-white flex justify-between items-center border-b border-dark-700">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-image text-brand-500 text-lg"></i>
+                    <h3 class="font-bold text-lg">Ubah Gambar Logo</h3>
+                </div>
+                <button onclick="closeLogoModal()" class="text-neutral-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="flex flex-col items-center justify-center bg-black border border-dark-600 rounded-xl p-4">
+                    <span class="text-[11px] uppercase tracking-wider text-neutral-400 mb-2">Pratinjau Logo Saat Ini</span>
+                    <img id="logo-modal-preview" src="NV Store.png" alt="NV STORE Logo" class="brand-logo-img h-16 w-auto object-contain rounded-lg bg-black" onerror="this.onerror=null;this.src='https://placehold.co/160x60/0a0a0a/f97316?text=NV+STORE';">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-neutral-300 mb-1.5">Unggah File Gambar (Maks. 2MB)</label>
+                    <label class="flex flex-col items-center justify-center w-full py-4 px-4 border-2 border-dashed border-dark-600 hover:border-brand-500 rounded-xl bg-dark-900 cursor-pointer transition-colors text-center">
+                        <i class="fa-solid fa-cloud-arrow-up text-2xl text-brand-500 mb-1.5"></i>
+                        <span class="text-xs font-bold text-white">Klik untuk memilih gambar logo</span>
+                        <span class="text-[11px] text-neutral-400 mt-0.5">PNG, JPG, WEBP, atau SVG</span>
+                        <input type="file" id="logo-modal-file" accept="image/*" onchange="handleLogoUpload(event)" class="hidden">
+                    </label>
+                </div>
+
+                <div class="flex gap-2">
+                    <input type="text" id="logo-modal-url" placeholder="Atau URL gambar logo..." class="flex-grow px-3 py-2 rounded-xl bg-dark-900 border border-dark-600 text-white placeholder-neutral-500 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <button type="button" onclick="applyLogoFromInput('logo-modal-url')" class="px-4 py-2 bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold rounded-xl transition-colors shrink-0">
+                        Terapkan
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-dark-700">
+                    <button type="button" onclick="resetLogo()" class="px-3.5 py-2 bg-dark-900 hover:bg-dark-700 border border-dark-600 text-neutral-300 text-xs font-semibold rounded-xl transition-colors">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset Default
+                    </button>
+                    <button type="button" onclick="closeLogoModal()" class="px-5 py-2 bg-dark-700 hover:bg-dark-600 text-white text-xs font-bold rounded-xl transition-colors">
+                        Selesai
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: LOGIN ADMIN                         -->
+    <!-- ========================================== -->
+    <div id="login-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-dark-800 border border-dark-700 rounded-2xl shadow-2xl max-w-md w-full my-8 overflow-hidden">
+            <div class="bg-dark-950 px-6 py-4 text-white flex justify-between items-center border-b border-dark-700">
+                <div class="flex items-center gap-3">
+                    <div class="bg-black border border-brand-500/40 rounded-lg px-2 py-1 flex items-center justify-center">
+                        <img src="NV Store.png" alt="NV STORE Logo" class="brand-logo-img h-8 w-auto object-contain bg-black" onerror="this.onerror=null;this.src='https://placehold.co/120x48/0a0a0a/f97316?text=NV+STORE';" />
+                    </div>
+                    <h3 class="font-bold text-lg">Login Admin</h3>
+                </div>
+                <button onclick="closeLoginModal()" class="text-neutral-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <form id="login-form" onsubmit="handleLogin(event)" class="p-6 space-y-4">
+                <div class="p-3 rounded-xl bg-dark-900 border border-dark-700 text-xs text-neutral-400">
+                    <i class="fa-solid fa-shield-halved text-brand-500 mr-1.5"></i>
+                    Area khusus administrator. Masukkan kredensial Anda untuk melanjutkan.
+                </div>
+                <div id="login-error" class="hidden p-3 rounded-xl bg-red-600/20 border border-red-500/40 text-red-300 text-xs font-medium"></div>
+                <div>
+                    <label class="block text-xs font-semibold text-neutral-300 mb-1.5">Username</label>
+                    <input type="text" id="login-username" required autocomplete="username" placeholder="Masukkan username" class="w-full px-4 py-2.5 rounded-xl bg-dark-900 border border-dark-600 text-white placeholder-neutral-500 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-neutral-300 mb-1.5">Password</label>
+                    <input type="password" id="login-password" required autocomplete="current-password" placeholder="Masukkan password" class="w-full px-4 py-2.5 rounded-xl bg-dark-900 border border-dark-600 text-white placeholder-neutral-500 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeLoginModal()" class="px-4 py-2.5 bg-dark-700 hover:bg-dark-600 text-neutral-200 text-sm font-semibold rounded-xl transition-colors">Batal</button>
+                    <button type="submit" class="px-6 py-2.5 bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold rounded-xl shadow transition-colors">Masuk</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: TAMBAH / EDIT PRODUK LENGKAP        -->
+    <!-- ========================================== -->
+    <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-dark-800 border border-dark-700 rounded-2xl shadow-2xl max-w-lg w-full my-8 overflow-hidden">
+            <div class="bg-dark-950 px-6 py-4 text-white flex justify-between items-center border-b border-dark-700">
+                <h3 id="product-modal-title" class="font-bold text-lg">Tambah Katalog Helm</h3>
+                <button onclick="closeProductModal()" class="text-neutral-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <form id="product-form" onsubmit="saveProduct(event)" class="p-6 space-y-4">
+                <input type="hidden" id="prod-id">
+                <div>
+                    <label class="block text-xs font-semibold text-neutral-300 mb-1.5">Nama Helm</label>
+                    <input type="text" id="prod-name" required placeholder="Contoh: Bell Race Star DLX Flex" class="w-full px-4 py-2.5 rounded-xl bg-dark-900 border border-dark-600 text-white placeholder-neutral-500 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-neutral-300 mb-1.5">Kategori</label>
+                        <select id="prod-category-select" onchange="toggleCustomCategoryInput()" class="w-full px-4 py-2.5 rounded-xl bg-dark-900 border border-dark-600 text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+                        <input type="text" id="prod-category-custom" placeholder="Ketik kategori baru..." class="hidden mt-2 w-full px-4 py-2.5 rounded-xl bg-dark-900 border border-brand-500 text-white placeholder-neutral-500 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-neutral-300 mb-1.5">Harga (Rp)</label>
+                        <input type="number" id="prod-price" required min="1000" placeholder="Contoh: 150000" class="w-full px-4 py-2.5 rounded-xl bg-dark-900 border border-dark-600 text-white placeholder-neutral-500 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-neutral-300 mb-1.5">Deskripsi Helm</label>
+                    <textarea id="prod-desc" rows="3" required placeholder="Keterangan livery, detail visor, kebutuhan media FRL..." class="w-full px-4 py-2.5 rounded-xl bg-dark-900 border border-dark-600 text-white placeholder-neutral-500 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                </div>
+                <div class="bg-dark-900 p-4 rounded-xl border border-dark-700 space-y-3">
+                    <label class="block text-xs font-bold text-neutral-300 uppercase tracking-wide">Gambar Produk Helm</label>
+                    <div class="flex items-center gap-4">
+                        <div class="w-24 h-20 rounded-xl border border-dark-600 bg-dark-800 overflow-hidden flex items-center justify-center shrink-0">
+                            <img id="prod-img-preview" src="https://placehold.co/240x200/1a1a1a/f97316?text=Foto+Helm" alt="Preview" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-grow space-y-2">
+                            <label class="block w-full cursor-pointer">
+                                <span class="inline-flex items-center gap-2 px-3.5 py-2 bg-dark-800 border border-dark-600 hover:border-brand-500 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">
+                                    <i class="fa-solid fa-upload text-brand-500"></i> Upload File Gambar
+                                </span>
+                                <input type="file" id="prod-img-file" accept="image/*" onchange="handleImageUpload(event)" class="hidden">
+                            </label>
+                            <p class="text-[11px] text-neutral-400">Otomatis disimpan sebagai Base64 (maks. 2MB).</p>
+                        </div>
+                    </div>
+                    <input type="text" id="prod-img-url" oninput="handleUrlPreview(this.value)" placeholder="Atau tempel URL gambar..." class="w-full px-3 py-2 rounded-lg bg-dark-800 border border-dark-600 text-white placeholder-neutral-500 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeProductModal()" class="px-5 py-2.5 bg-dark-700 hover:bg-dark-600 text-neutral-200 text-sm font-semibold rounded-xl transition-colors">Batal</button>
+                    <button type="submit" class="px-6 py-2.5 bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold rounded-xl shadow transition-colors">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT LOGIC                           -->
+    <!-- ========================================== -->
+    <script>
+        // ==========================================
+        // KONFIGURASI ADMIN & DEFAULT SETTINGS
+        // ==========================================
+        function simpleHash(str) {
+            let hash = 5381;
+            for (let i = 0; i < str.length; i++) {
+                hash = ((hash << 5) + hash) + str.charCodeAt(i);
+            }
+            return (hash >>> 0).toString(16);
+        }
+
+        const ADMIN_CONFIG = {
+            username: 'nopaletmin',
+            passwordHash: simpleHash('2292011')
+        };
+
+        const DEFAULT_SETTINGS = {
+            waNumber: '62895385707374',
+            igHandle: '@nvstore.frl'
+        };
+
+        const DEFAULT_CATEGORIES = ['Bell', 'Schubert', 'Shoei'];
+
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 'helm-1',
+                name: 'Bell Race Star DLX Flex',
+                category: 'Bell',
+                price: 150000,
+                desc: 'Helm racing full face detail tajam untuk kebutuhan media FRL dengan livery tajam dan visor bening/iridium.',
+                image: 'https://placehold.co/500x400/1e293b/f97316?text=Bell+Race+Star+DLX'
+            },
+            {
+                id: 'helm-2',
+                name: 'Bell Bullitt Classic Matte Black',
+                category: 'Bell',
+                price: 120000,
+                desc: 'Desain klasik ikonik yang rapi dan ringan, cocok untuk konsep konten media FRL bernuansa retro maupun modern.',
+                image: 'https://placehold.co/500x400/0f172a/fbbf24?text=Bell+Bullitt+Classic'
+            },
+            {
+                id: 'helm-3',
+                name: 'Schubert C5 Modular Carbon',
+                category: 'Schubert',
+                price: 165000,
+                desc: 'Helm modular berdetail carbon dengan proporsi presisi untuk kebutuhan visual & media FRL berkualitas tinggi.',
+                image: 'https://placehold.co/500x400/334155/38bdf8?text=Schubert+C5+Carbon'
+            },
+            {
+                id: 'helm-4',
+                name: 'Schubert S3 Storm Orange',
+                category: 'Schubert',
+                price: 140000,
+                desc: 'Varian full face warna oranye-hitam khas NV STORE, tampil menonjol untuk foto dan video media FRL Anda.',
+                image: 'https://placehold.co/500x400/1c1917/f97316?text=Schubert+S3+Orange'
+            },
+            {
+                id: 'helm-5',
+                name: 'Shoei X-Fifteen Proxy TC-10',
+                category: 'Shoei',
+                price: 175000,
+                desc: 'Flagship racing helmet Shoei dengan aero spoiler agresif dan detail livery kompetitif siap pakai untuk media FRL.',
+                image: 'https://placehold.co/500x400/0f172a/f97316?text=Shoei+X-Fifteen'
+            },
+            {
+                id: 'helm-6',
+                name: 'Shoei Z-8 Solid Matte Gray',
+                category: 'Shoei',
+                price: 130000,
+                desc: 'Helm kompak bergaya minimalis dengan tekstur matte elegan, harga terjangkau untuk koleksi media FRL harian.',
+                image: 'https://placehold.co/500x400/27272a/e2e8f0?text=Shoei+Z-8+Matte'
+            }
+        ];
+
+        const DEFAULT_TESTIMONIALS = [];
+
+        // ==========================================
+        // STATE & LOCALSTORAGE PERSISTENCE
+        // ==========================================
+        function safeParseJSON(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return fallback;
+                return JSON.parse(raw);
+            } catch (err) {
+                return fallback;
+            }
+        }
+
+        let storeSettings = safeParseJSON('nvstore_settings', { ...DEFAULT_SETTINGS });
+        let categories = safeParseJSON('nvstore_categories', [...DEFAULT_CATEGORIES]);
+        let products = safeParseJSON('helmku_products', DEFAULT_PRODUCTS.map(p => ({ ...p })));
+        let testimonials = safeParseJSON('helmku_testimonials', [...DEFAULT_TESTIMONIALS]);
+        let cart = safeParseJSON('nvstore_cart', []);
+        let isAdminAuthenticated = sessionStorage.getItem('nvstore_admin_session') === 'true';
+        let customBrandLogo = localStorage.getItem('nvstore_logo') || '';
+        let currentCategory = 'Semua';
+        let currentAdminTab = 'products';
+        let tempBase64Image = '';
+
+        // ==========================================
+        // UTILITIES & SHORTCUT HELPERS
+        // ==========================================
+        function formatRupiah(num) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(num || 0);
+        }
+
+        function sanitizeWaNumber(raw) {
+            let digits = String(raw || '').replace(/[^\d]/g, '');
+            if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+            return digits || DEFAULT_SETTINGS.waNumber;
+        }
+
+        function formatWaDisplay(waClean) {
+            if (waClean === '62895385707374') {
+                return '+62 895-3857-07374';
+            }
+            return '+' + waClean;
+        }
+
+        function getInstagramUrl(handleOrUrl) {
+            const raw = String(handleOrUrl || '').trim();
+            if (!raw) return 'https://instagram.com/';
+            if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
+            const username = raw.replace(/^@/, '').trim();
+            return 'https://instagram.com/' + encodeURIComponent(username);
+        }
+
+        function getInstagramDisplay(handleOrUrl) {
+            const raw = String(handleOrUrl || '').trim();
+            if (!raw) return '@instagram';
+            if (raw.startsWith('http://') || raw.startsWith('https://')) {
+                const match = raw.match(/instagram\.com\/([^/?#]+)/i);
+                return match ? '@' + match[1] : raw;
+            }
+            return raw.startsWith('@') ? raw : '@' + raw;
+        }
+
+        function applyStoreSettings() {
+            const waClean = sanitizeWaNumber(storeSettings.waNumber);
+            const igUrl = getInstagramUrl(storeSettings.igHandle);
+            const igLabel = getInstagramDisplay(storeSettings.igHandle);
+
+            const navIg = document.getElementById('nav-ig-link');
+            const heroIg = document.getElementById('hero-ig-link');
+            const heroIgLabel = document.getElementById('hero-ig-label');
+            const footerIg = document.getElementById('footer-ig-link');
+            const footerWaDisp = document.getElementById('footer-wa-display');
+            const footerIgDisp = document.getElementById('footer-ig-display');
+
+            if (navIg) navIg.href = igUrl;
+            if (heroIg) heroIg.href = igUrl;
+            if (heroIgLabel) heroIgLabel.textContent = igLabel;
+            if (footerIg) footerIg.href = igUrl;
+            if (footerWaDisp) footerWaDisp.textContent = formatWaDisplay(waClean);
+            if (footerIgDisp) footerIgDisp.textContent = igLabel;
+
+            const waInput = document.getElementById('settings-wa-number');
+            const igInput = document.getElementById('settings-ig-handle');
+            if (waInput) waInput.value = waClean;
+            if (igInput) igInput.value = storeSettings.igHandle;
+        }
+
+        function openWhatsApp(message) {
+            const waClean = sanitizeWaNumber(storeSettings.waNumber);
+            const url = 'https://wa.me/' + waClean + '?text=' + encodeURIComponent(message);
+            window.open(url, '_blank');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colorClass = type === 'error'
+                ? 'bg-red-600/95 border-red-400/50 text-white'
+                : 'bg-dark-800/95 border-brand-500/60 text-white';
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-semibold transition-all duration-300 ${colorClass}`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check text-brand-500'}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem('helmku_products', JSON.stringify(products));
+                localStorage.setItem('nvstore_categories', JSON.stringify(categories));
+                localStorage.setItem('helmku_testimonials', JSON.stringify(testimonials));
+                localStorage.setItem('nvstore_settings', JSON.stringify(storeSettings));
+            } catch (err) {
+                showToast('Gagal menyimpan data ke penyimpanan lokal.', 'error');
+            }
+        }
+
+        function requireAdmin() {
+            if (!isAdminAuthenticated) {
+                showToast('Akses ditolak. Silakan login sebagai Admin terlebih dahulu.', 'error');
+                document.getElementById('login-modal').classList.remove('hidden');
+                return false;
+            }
+            return true;
+        }
+
+        // ==========================================
+        // LOGO MANAGEMENT (KHUSUS ADMIN)
+        // ==========================================
+        function applyBrandLogo() {
+            const src = customBrandLogo || 'NV Store.png';
+            document.querySelectorAll('.brand-logo-img').forEach(img => {
+                img.src = src;
+            });
+        }
+
+        function openLogoModal() {
+            if (!requireAdmin()) return;
+            const urlInput = document.getElementById('logo-modal-url');
+            if (urlInput) {
+                urlInput.value = customBrandLogo && !customBrandLogo.startsWith('data:image') ? customBrandLogo : '';
+            }
+            applyBrandLogo();
+            document.getElementById('logo-modal').classList.remove('hidden');
+        }
+
+        function closeLogoModal() {
+            document.getElementById('logo-modal').classList.add('hidden');
+        }
+
+        function saveLogo(logoValue) {
+            if (!requireAdmin()) return;
+            customBrandLogo = logoValue;
+            localStorage.setItem('nvstore_logo', customBrandLogo);
+            applyBrandLogo();
+            showToast('Logo berhasil diperbarui!');
+        }
+
+        function handleLogoUpload(event) {
+            if (!requireAdmin()) return;
+            const file = event.target.files[0];
+            if (!file) return;
+            if (file.size > 2 * 1024 * 1024) {
+                showToast('Ukuran file logo maksimal 2MB.', 'error');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = e => saveLogo(e.target.result);
+            reader.readAsDataURL(file);
+        }
+
+        function applyLogoFromInput(inputId) {
+            if (!requireAdmin()) return;
+            const input = document.getElementById(inputId);
+            const url = input ? input.value.trim() : '';
+            if (!url) {
+                showToast('Masukkan URL logo yang valid.', 'error');
+                return;
+            }
+            saveLogo(url);
+        }
+
+        function resetLogo() {
+            if (!requireAdmin()) return;
+            customBrandLogo = '';
+            localStorage.removeItem('nvstore_logo');
+            const mInput = document.getElementById('logo-modal-url');
+            const sInput = document.getElementById('settings-logo-url');
+            if (mInput) mInput.value = '';
+            if (sInput) sInput.value = '';
+            applyBrandLogo();
+            showToast('Logo dikembalikan ke default NV Store.png.');
+        }
+
+        // ==========================================
+        // STOREFRONT: KATALOG & FILTER
+        // ==========================================
+        function renderCategoryFilters() {
+            const container = document.getElementById('category-filters');
+            const allCats = ['Semua', ...categories];
+            if (!allCats.includes(currentCategory)) currentCategory = 'Semua';
+
+            container.innerHTML = allCats.map(cat => {
+                const active = cat === currentCategory;
+                return `<button onclick="filterByCategory('${cat.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all ${active ? 'bg-brand-500 text-white shadow-md shadow-brand-500/20' : 'bg-dark-800 border border-dark-700 text-neutral-300 hover:border-brand-500 hover:text-brand-500'}">${cat}</button>`;
+            }).join('');
+        }
+
+        function filterByCategory(category) {
+            currentCategory = category;
+            renderCategoryFilters();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const searchEl = document.getElementById('public-product-search');
+            const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+
+            const filtered = products.filter(p => {
+                const matchCat = currentCategory === 'Semua' || p.category === currentCategory;
+                const matchQuery = !query ||
+                    p.name.toLowerCase().includes(query) ||
+                    p.category.toLowerCase().includes(query) ||
+                    p.desc.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-dark-800 border border-dark-700 rounded-2xl p-10 text-center">
+                        <i class="fa-solid fa-helmet-safety text-4xl text-neutral-600 mb-3"></i>
+                        <p class="text-white font-bold">Belum ada helm yang sesuai dengan filter "${currentCategory}"</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => `
+                <article class="bg-dark-800 border border-dark-700 hover:border-brand-500/60 rounded-2xl overflow-hidden shadow-lg flex flex-col transition-all duration-300 group">
+                    <div class="relative aspect-[5/4] bg-dark-950 overflow-hidden">
+                        <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src='https://placehold.co/500x400/1a1a1a/f97316?text=Foto+Helm'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-dark-950/85 border border-brand-500/40 text-brand-500 text-[11px] font-bold backdrop-blur-sm">${p.category}</span>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between gap-4">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-white leading-snug">${p.name}</h3>
+                            <p class="text-xs text-neutral-400 mt-2 leading-relaxed">${p.desc}</p>
+                        </div>
+                        <div class="pt-3 border-t border-dark-700 flex flex-col gap-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-[10px] font-semibold text-neutral-500 uppercase">Harga</p>
+                                    <p class="text-lg font-extrabold text-brand-500">${formatRupiah(p.price)}</p>
+                                </div>
+                                <button onclick="addToCart('${p.id}')" class="px-3.5 py-2 bg-dark-900 hover:bg-dark-700 border border-dark-600 hover:border-brand-500 text-neutral-100 hover:text-brand-500 text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5 active:scale-95 shrink-0">
+                                    <i class="fa-solid fa-cart-plus text-brand-500"></i>
+                                    <span>+ Keranjang</span>
+                                </button>
+                            </div>
+                            <button onclick="orderViaWhatsApp('${p.id}')" class="w-full py-2.5 bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold rounded-xl shadow-sm transition-colors flex items-center justify-center gap-1.5 active:scale-95">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>Order via WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function orderGeneralWhatsApp() {
+            openWhatsApp('Halo *NV STORE*, saya ingin bertanya tentang katalog helm dan ketersediaan stok.');
+        }
+
+        function orderViaWhatsApp(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+            const msg = `Halo *NV STORE*, saya ingin memesan:\n\n*${p.name}*\nKategori: ${p.category}\nHarga: ${formatRupiah(p.price)}\n\nMohon info stok dan proses selanjutnya. Terima kasih!`;
+            openWhatsApp(msg);
+        }
+
+        // ==========================================
+        // TESTIMONI PELANGGAN
+        // ==========================================
+        function renderTestimonials() {
+            const grid = document.getElementById('testimonial-grid');
+            if (testimonials.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-dark-800 border border-dark-700 rounded-2xl p-10 text-center flex flex-col items-center justify-center">
+                        <div class="w-12 h-12 rounded-xl bg-dark-900 border border-dark-700 text-neutral-500 flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <p class="font-bold text-white text-sm">Belum ada ulasan pelanggan.</p>
+                        <p class="text-xs text-neutral-400 mt-1">Jadilah yang pertama memberikan ulasan untuk NV STORE.</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = testimonials.map(t => `
+                <div class="bg-dark-800 border border-dark-700 rounded-2xl p-5 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-brand-500 text-sm tracking-wide">${'★'.repeat(t.rating)}${'☆'.repeat(5 - t.rating)}</span>
+                            <span class="text-[11px] text-neutral-500">${t.date}</span>
+                        </div>
+                        <p class="text-sm text-neutral-300 leading-relaxed">"${t.comment}"</p>
+                    </div>
+                    <p class="text-xs font-bold text-white pt-3 border-t border-dark-700">&mdash; ${t.name}</p>
+                </div>
+            `).join('');
+        }
+
+        function submitTestimonial(e) {
+            e.preventDefault();
+            const name = document.getElementById('testi-name').value.trim();
+            const rating = parseInt(document.getElementById('testi-rating').value, 10);
+            const comment = document.getElementById('testi-comment').value.trim();
+            if (!name || !comment) return;
+
+            const today = new Date().toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+
+            testimonials.unshift({
+                id: 't-' + Date.now(),
+                name,
+                rating,
+                comment,
+                date: today
+            });
+
+            saveData();
+            e.target.reset();
+            renderTestimonials();
+            if (isAdminAuthenticated) renderAdminDashboard();
+            showToast('Terima kasih! Testimoni Anda telah ditambahkan.');
+        }
+
+        // ==========================================
+        // KERANJANG MULTI-ORDER VIA WHATSAPP
+        // ==========================================
+        function saveCart() {
+            try {
+                localStorage.setItem('nvstore_cart', JSON.stringify(cart));
+            } catch (err) {
+                showToast('Gagal menyimpan keranjang.', 'error');
+            }
+        }
+
+        function syncCartWithProducts() {
+            const validIds = new Set(products.map(p => p.id));
+            const filtered = cart.filter(item => validIds.has(item.productId) && item.qty > 0);
+            if (filtered.length !== cart.length) {
+                cart = filtered;
+                saveCart();
+            }
+        }
+
+        function updateCartBadge() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('nav-cart-badge');
+            const headerCount = document.getElementById('cart-header-count');
+            if (badge) {
+                if (totalQty > 0) {
+                    badge.textContent = totalQty;
+                    badge.classList.remove('hidden');
+                    badge.classList.add('flex');
+                } else {
+                    badge.textContent = '0';
+                    badge.classList.add('hidden');
+                    badge.classList.remove('flex');
+                }
+            }
+            if (headerCount) headerCount.textContent = totalQty;
+        }
+
+        function openCartDrawer() {
+            syncCartWithProducts();
+            renderCartDrawer();
+            document.getElementById('cart-drawer').classList.remove('hidden');
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cart-drawer').classList.add('hidden');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const existing = cart.find(item => item.productId === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ productId, qty: 1 });
+            }
+            saveCart();
+            updateCartBadge();
+            renderCartDrawer();
+            showToast(`"${product.name}" ditambahkan ke keranjang!`);
+        }
+
+        function updateCartQty(productId, delta) {
+            const item = cart.find(i => i.productId === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.productId !== productId);
+                showToast('Item dihapus dari keranjang.');
+            }
+            saveCart();
+            updateCartBadge();
+            renderCartDrawer();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.productId !== productId);
+            saveCart();
+            updateCartBadge();
+            renderCartDrawer();
+            showToast('Item dihapus dari keranjang.');
+        }
+
+        function clearCart() {
+            if (cart.length === 0) return;
+            cart = [];
+            saveCart();
+            updateCartBadge();
+            renderCartDrawer();
+            showToast('Keranjang belanja telah dikosongkan.');
+        }
+
+        function renderCartDrawer() {
+            syncCartWithProducts();
+            const container = document.getElementById('cart-items-container');
+            const totalItemsEl = document.getElementById('cart-total-items');
+            const totalPriceEl = document.getElementById('cart-total-price');
+            const checkoutBtn = document.getElementById('cart-checkout-btn');
+            const clearBtn = document.getElementById('cart-clear-btn');
+            if (!container) return;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="w-16 h-16 rounded-2xl bg-dark-800 border border-dark-700 text-neutral-500 flex items-center justify-center text-2xl mb-3">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+                        <p class="font-bold text-white text-sm">Keranjang masih kosong</p>
+                        <p class="text-xs text-neutral-400 mt-1">Klik tombol <strong>+ Keranjang</strong> pada helm pilihan Anda.</p>
+                    </div>`;
+                totalItemsEl.textContent = '0 pcs';
+                totalPriceEl.textContent = formatRupiah(0);
+                checkoutBtn.disabled = true;
+                checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                clearBtn.classList.add('hidden');
+                updateCartBadge();
+                return;
+            }
+
+            let totalQty = 0;
+            let grandTotal = 0;
+
+            container.innerHTML = cart.map(item => {
+                const p = products.find(prod => prod.id === item.productId);
+                if (!p) return '';
+                const subtotal = p.price * item.qty;
+                totalQty += item.qty;
+                grandTotal += subtotal;
+                return `
+                    <div class="bg-dark-800 border border-dark-700 rounded-2xl p-3 flex gap-3">
+                        <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src='https://placehold.co/100x100/1a1a1a/f97316?text=Helm'" class="w-20 h-20 rounded-xl object-cover border border-dark-600 bg-dark-900 shrink-0">
+                        <div class="flex-grow min-w-0 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h4 class="font-bold text-white text-xs leading-snug truncate">${p.name}</h4>
+                                    <button onclick="removeFromCart('${p.id}')" class="text-neutral-500 hover:text-red-400 transition-colors shrink-0" title="Hapus item">
+                                        <i class="fa-solid fa-trash text-xs"></i>
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-neutral-400">${p.category} &bull; ${formatRupiah(p.price)}</p>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 mt-2">
+                                <div class="inline-flex items-center bg-dark-900 border border-dark-600 rounded-lg overflow-hidden">
+                                    <button onclick="updateCartQty('${p.id}', -1)" class="w-7 h-7 flex items-center justify-center text-neutral-300 hover:bg-dark-700 hover:text-white text-xs font-bold transition-colors">-</button>
+                                    <span class="w-8 text-center text-xs font-bold text-white">${item.qty}</span>
+                                    <button onclick="updateCartQty('${p.id}', 1)" class="w-7 h-7 flex items-center justify-center text-neutral-300 hover:bg-dark-700 hover:text-white text-xs font-bold transition-colors">+</button>
+                                </div>
+                                <span class="text-xs font-extrabold text-brand-500">${formatRupiah(subtotal)}</span>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
+
+            totalItemsEl.textContent = `${totalQty} pcs`;
+            totalPriceEl.textContent = formatRupiah(grandTotal);
+            checkoutBtn.disabled = false;
+            checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            clearBtn.classList.remove('hidden');
+            updateCartBadge();
+        }
+
+        function checkoutCartViaWhatsApp() {
+            syncCartWithProducts();
+            if (cart.length === 0) {
+                showToast('Keranjang masih kosong.', 'error');
+                return;
+            }
+            const lines = [];
+            let totalQty = 0;
+            let grandTotal = 0;
+
+            cart.forEach((item, idx) => {
+                const p = products.find(prod => prod.id === item.productId);
+                if (!p) return;
+                const subtotal = p.price * item.qty;
+                totalQty += item.qty;
+                grandTotal += subtotal;
+                lines.push(`${idx + 1}. *${p.name}* (${p.category})\n   Qty: ${item.qty} x ${formatRupiah(p.price)} = *${formatRupiah(subtotal)}*`);
+            });
+
+            const message = `Halo *NV STORE*, saya ingin memesan helm berikut:\n\n` +
+                lines.join('\n\n') +
+                `\n\n----------------------------\n` +
+                `*Total Item:* ${totalQty} pcs\n` +
+                `*Total Harga:* ${formatRupiah(grandTotal)}\n\n` +
+                `Mohon info ketersediaan stok dan proses selanjutnya. Terima kasih!`;
+
+            openWhatsApp(message);
+        }
+
+        // ==========================================
+        // ADMIN AUTH & NAVIGATION
+        // ==========================================
+        function updateAdminUIState() {
+            const navLogoBtn = document.getElementById('nav-logo-btn');
+            const navLogoutBtn = document.getElementById('nav-logout-btn');
+            const navAdminText = document.getElementById('nav-admin-text');
+            const navAdminIcon = document.getElementById('nav-admin-icon');
+            const footerAdminText = document.getElementById('footer-admin-text');
+
+            if (isAdminAuthenticated) {
+                navLogoBtn.classList.remove('hidden');
+                navLogoBtn.classList.add('flex');
+                navLogoutBtn.classList.remove('hidden');
+                navLogoutBtn.classList.add('flex');
+                navAdminText.textContent = 'Admin Panel';
+                navAdminIcon.className = 'fa-solid fa-shield-halved text-brand-500';
+                if (footerAdminText) footerAdminText.textContent = 'Admin Panel';
+            } else {
+                navLogoBtn.classList.add('hidden');
+                navLogoBtn.classList.remove('flex');
+                navLogoutBtn.classList.add('hidden');
+                navLogoutBtn.classList.remove('flex');
+                navAdminText.textContent = 'Login Admin';
+                navAdminIcon.className = 'fa-solid fa-lock text-brand-500';
+                if (footerAdminText) footerAdminText.textContent = 'Login Admin';
+            }
+        }
+
+        function openAdminPanel() {
+            if (!requireAdmin()) return;
+            switchView('admin');
+        }
+
+        function switchView(view) {
+            const customerView = document.getElementById('customer-view');
+            const adminView = document.getElementById('admin-view');
+            if (view === 'admin') {
+                if (!requireAdmin()) return;
+                customerView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                updateAdminUIState();
+                renderAdminDashboard();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                adminView.classList.add('hidden');
+                customerView.classList.remove('hidden');
+                updateAdminUIState();
+                renderCategoryFilters();
+                renderProducts();
+                renderTestimonials();
+            }
+        }
+
+        function handleAdminButtonClick() {
+            if (isAdminAuthenticated) {
+                openAdminPanel();
+            } else {
+                document.getElementById('login-modal').classList.remove('hidden');
+            }
+        }
+
+        function closeLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+            document.getElementById('login-error').classList.add('hidden');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('login-username').value.trim();
+            const pass = document.getElementById('login-password').value;
+            const errorEl = document.getElementById('login-error');
+
+            if (user === ADMIN_CONFIG.username && simpleHash(pass) === ADMIN_CONFIG.passwordHash) {
+                isAdminAuthenticated = true;
+                sessionStorage.setItem('nvstore_admin_session', 'true');
+                e.target.reset();
+                closeLoginModal();
+                updateAdminUIState();
+                showToast('Berhasil login sebagai Admin!');
+                openAdminPanel();
+            } else {
+                errorEl.textContent = 'Username atau password salah. Akses ditolak.';
+                errorEl.classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            sessionStorage.removeItem('nvstore_admin_session');
+            const prodTbody = document.getElementById('admin-product-table');
+            const catList = document.getElementById('admin-category-list');
+            const testiTbody = document.getElementById('admin-testimonial-table');
+            if (prodTbody) prodTbody.innerHTML = '';
+            if (catList) catList.innerHTML = '';
+            if (testiTbody) testiTbody.innerHTML = '';
+            closeProductModal();
+            closeLogoModal();
+            updateAdminUIState();
+            showToast('Anda telah logout. Seluruh kontrol admin telah dikunci.');
+            switchView('store');
+        }
+
+        // ==========================================
+        // ADMIN PANEL: TABS, PRODUK, KATEGORI, SETTINGS, TESTIMONI
+        // ==========================================
+        function switchAdminTab(tab) {
+            if (!requireAdmin()) return;
+            currentAdminTab = tab;
+
+            const panels = {
+                products: document.getElementById('admin-tab-products'),
+                categories: document.getElementById('admin-tab-categories'),
+                settings: document.getElementById('admin-tab-settings'),
+                testimonials: document.getElementById('admin-tab-testimonials')
+            };
+            const buttons = {
+                products: document.getElementById('tab-btn-products'),
+                categories: document.getElementById('tab-btn-categories'),
+                settings: document.getElementById('tab-btn-settings'),
+                testimonials: document.getElementById('tab-btn-testimonials')
+            };
+
+            const activeCls = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-500 text-white shadow-sm shadow-brand-500/20 transition-all flex items-center gap-2';
+            const inactiveCls = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-dark-800 text-neutral-300 border border-dark-600 hover:border-brand-500 hover:text-brand-500 transition-all flex items-center gap-2';
+
+            Object.keys(panels).forEach(key => {
+                if (panels[key]) {
+                    if (key === tab) panels[key].classList.remove('hidden');
+                    else panels[key].classList.add('hidden');
+                }
+                if (buttons[key]) {
+                    buttons[key].className = key === tab ? activeCls : inactiveCls;
+                }
+            });
+        }
+
+        function renderAdminDashboard() {
+            if (!isAdminAuthenticated) return;
+            document.getElementById('stat-total-products').textContent = products.length;
+            document.getElementById('stat-total-categories').textContent = categories.length;
+            document.getElementById('stat-total-testi').textContent = testimonials.length;
+
+            // Render Tabel Produk
+            const searchInput = document.getElementById('admin-product-search');
+            const keyword = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            const filtered = keyword
+                ? products.filter(p =>
+                    p.name.toLowerCase().includes(keyword) ||
+                    p.category.toLowerCase().includes(keyword) ||
+                    p.desc.toLowerCase().includes(keyword)
+                )
+                : products;
+
+            const tbody = document.getElementById('admin-product-table');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="py-8 px-4 text-center text-neutral-400 text-xs">Tidak ada produk yang cocok.</td></tr>`;
+            } else {
+                tbody.innerHTML = filtered.map(p => `
+                    <tr class="hover:bg-dark-700/40 transition-colors">
+                        <td class="py-3.5 px-4">
+                            <div class="flex items-center gap-3">
+                                <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src='https://placehold.co/100x100/1a1a1a/f97316?text=Helm'" class="w-14 h-12 rounded-xl object-cover border border-dark-600 bg-dark-900 shrink-0">
+                                <div class="min-w-0">
+                                    <p class="font-bold text-white truncate max-w-[240px]">${p.name}</p>
+                                    <p class="text-[11px] text-neutral-400 truncate max-w-[260px]">${p.desc}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-4 whitespace-nowrap">
+                            <span class="px-2.5 py-1 bg-dark-900 border border-dark-600 text-brand-500 text-xs font-semibold rounded-lg">${p.category}</span>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-bold text-neutral-500">Rp</span>
+                                <input type="number" id="quick-price-${p.id}" value="${p.price}" min="1000" class="w-28 px-2.5 py-1.5 rounded-lg bg-dark-900 border border-dark-600 text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                <button onclick="updateInlinePrice('${p.id}')" class="p-2 bg-brand-500 hover:bg-brand-600 text-white rounded-lg shadow-sm transition-colors" title="Simpan Harga">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </button>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                            <button onclick="openProductModal('${p.id}')" class="px-3 py-1.5 bg-blue-500/15 hover:bg-blue-500/25 text-blue-400 text-xs font-semibold rounded-lg mr-1.5 transition-colors">
+                                <i class="fa-solid fa-pen"></i> Edit Lengkap
+                            </button>
+                            <button onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 bg-red-500/15 hover:bg-red-500/25 text-red-400 text-xs font-semibold rounded-lg transition-colors">
+                                <i class="fa-solid fa-trash"></i> Hapus
+                            </button>
+                        </td>
+                    </tr>`).join('');
+            }
+
+            renderAdminCategories();
+            applyStoreSettings();
+            renderAdminTestimonials();
+            switchAdminTab(currentAdminTab);
+        }
+
+        function renderAdminCategories() {
+            const container = document.getElementById('admin-category-list');
+            if (!container) return;
+            if (categories.length === 0) {
+                container.innerHTML = `<p class="col-span-full text-xs text-neutral-400">Belum ada kategori.</p>`;
+                return;
+            }
+            container.innerHTML = categories.map(cat => {
+                const count = products.filter(p => p.category === cat).length;
+                return `
+                    <div class="bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="font-bold text-white text-sm truncate">${cat}</p>
+                            <p class="text-[11px] text-neutral-500">${count} produk</p>
+                        </div>
+                        <button onclick="deleteCategory('${cat.replace(/'/g, "\\'")}')" class="px-3 py-1.5 bg-red-500/15 hover:bg-red-500/25 text-red-400 text-xs font-semibold rounded-lg transition-colors shrink-0">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>`;
+            }).join('');
+        }
+
+        function addCategory(e) {
+            e.preventDefault();
+            if (!requireAdmin()) return;
+            const input = document.getElementById('new-category-input');
+            const name = input.value.trim();
+            if (!name) return;
+            if (categories.some(c => c.toLowerCase() === name.toLowerCase())) {
+                showToast(`Kategori "${name}" sudah ada.`, 'error');
+                return;
+            }
+            categories.push(name);
+            input.value = '';
+            saveData();
+            renderCategoryFilters();
+            renderAdminDashboard();
+            showToast(`Kategori "${name}" berhasil ditambahkan!`);
+        }
+
+        function deleteCategory(catName) {
+            if (!requireAdmin()) return;
+            if (categories.length <= 1) {
+                showToast('Minimal harus ada 1 kategori tersisa.', 'error');
+                return;
+            }
+            categories = categories.filter(c => c !== catName);
+            if (currentCategory === catName) currentCategory = 'Semua';
+            saveData();
+            renderCategoryFilters();
+            renderProducts();
+            renderAdminDashboard();
+            showToast(`Kategori "${catName}" telah dihapus.`);
+        }
+
+        function saveStoreSettings(e) {
+            e.preventDefault();
+            if (!requireAdmin()) return;
+            const waRaw = document.getElementById('settings-wa-number').value.trim();
+            const igRaw = document.getElementById('settings-ig-handle').value.trim();
+            const waClean = sanitizeWaNumber(waRaw);
+            if (!waClean || waClean.length < 8) {
+                showToast('Nomor WhatsApp tidak valid.', 'error');
+                return;
+            }
+            storeSettings.waNumber = waClean;
+            storeSettings.igHandle = igRaw || DEFAULT_SETTINGS.igHandle;
+            saveData();
+            applyStoreSettings();
+            showToast('Shortcut WhatsApp & Instagram berhasil disimpan!');
+        }
+
+        function renderAdminTestimonials() {
+            const tbody = document.getElementById('admin-testimonial-table');
+            if (!tbody) return;
+            if (testimonials.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="py-8 px-4 text-center text-neutral-400 text-xs">Belum ada ulasan pelanggan.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = testimonials.map(t => `
+                <tr class="hover:bg-dark-700/40 transition-colors">
+                    <td class="py-3.5 px-4 whitespace-nowrap">
+                        <p class="font-bold text-white">${t.name}</p>
+                        <p class="text-[11px] text-neutral-500">${t.date}</p>
+                    </td>
+                    <td class="py-3.5 px-4 whitespace-nowrap text-brand-500 text-xs font-bold">
+                        ${'★'.repeat(t.rating)}${'☆'.repeat(5 - t.rating)} (${t.rating}/5)
+                    </td>
+                    <td class="py-3.5 px-4 text-neutral-300 text-xs max-w-md">${t.comment}</td>
+                    <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                        <button onclick="deleteTestimonial('${t.id}')" class="px-3 py-1.5 bg-red-500/15 hover:bg-red-500/25 text-red-400 text-xs font-semibold rounded-lg transition-colors">
+                            <i class="fa-solid fa-trash"></i> Hapus
+                        </button>
+                    </td>
+                </tr>`).join('');
+        }
+
+        function deleteTestimonial(testiId) {
+            if (!requireAdmin()) return;
+            const target = testimonials.find(t => t.id === testiId);
+            if (!target) return;
+            testimonials = testimonials.filter(t => t.id !== testiId);
+            saveData();
+            renderTestimonials();
+            renderAdminDashboard();
+            showToast(`Testimoni dari "${target.name}" telah dihapus.`);
+        }
+
+        function resetCatalog() {
+            if (!requireAdmin()) return;
+            categories = [...DEFAULT_CATEGORIES];
+            products = DEFAULT_PRODUCTS.map(p => ({ ...p }));
+            currentCategory = 'Semua';
+            saveData();
+            syncCartWithProducts();
+            renderCategoryFilters();
+            renderProducts();
+            renderCartDrawer();
+            renderAdminDashboard();
+            showToast('Katalog & kategori berhasil direset ke default.');
+        }
+
+        function updateInlinePrice(productId) {
+            if (!requireAdmin()) return;
+            const input = document.getElementById(`quick-price-${productId}`);
+            const newPrice = parseInt(input.value, 10);
+            if (isNaN(newPrice) || newPrice < 1000) {
+                showToast('Masukkan harga yang valid (minimal Rp 1.000).', 'error');
+                return;
+            }
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                product.price = newPrice;
+                saveData();
+                renderProducts();
+                renderCartDrawer();
+                showToast(`Harga ${product.name} diperbarui menjadi ${formatRupiah(newPrice)}!`);
+            }
+        }
+
+        function populateCategorySelect(selectedCategory = '') {
+            const select = document.getElementById('prod-category-select');
+            const customInput = document.getElementById('prod-category-custom');
+
+            select.innerHTML = categories.map(cat => `<option value="${cat}">${cat}</option>`).join('') +
+                `<option value="__custom__">+ Tambah Kategori Baru...</option>`;
+
+            if (selectedCategory && categories.includes(selectedCategory)) {
+                select.value = selectedCategory;
+                customInput.classList.add('hidden');
+                customInput.required = false;
+                customInput.value = '';
+            } else if (selectedCategory) {
+                select.value = '__custom__';
+                customInput.classList.remove('hidden');
+                customInput.required = true;
+                customInput.value = selectedCategory;
+            } else {
+                select.value = categories[0] || '__custom__';
+                toggleCustomCategoryInput();
+            }
+        }
+
+        function toggleCustomCategoryInput() {
+            const select = document.getElementById('prod-category-select');
+            const customInput = document.getElementById('prod-category-custom');
+            if (select.value === '__custom__') {
+                customInput.classList.remove('hidden');
+                customInput.required = true;
+                customInput.focus();
+            } else {
+                customInput.classList.add('hidden');
+                customInput.required = false;
+                customInput.value = '';
+            }
+        }
+
+        function openProductModal(productId = null) {
+            if (!requireAdmin()) return;
+            const modal = document.getElementById('product-modal');
+            const title = document.getElementById('product-modal-title');
+            const form = document.getElementById('product-form');
+            const preview = document.getElementById('prod-img-preview');
+
+            form.reset();
+            tempBase64Image = '';
+
+            if (productId) {
+                const p = products.find(item => item.id === productId);
+                if (!p) return;
+                title.textContent = 'Edit Lengkap Produk Helm';
+                document.getElementById('prod-id').value = p.id;
+                document.getElementById('prod-name').value = p.name;
+                populateCategorySelect(p.category);
+                document.getElementById('prod-price').value = p.price;
+                document.getElementById('prod-desc').value = p.desc;
+                preview.src = p.image;
+                tempBase64Image = p.image;
+                document.getElementById('prod-img-url').value = p.image.startsWith('data:image') ? '' : p.image;
+            } else {
+                title.textContent = 'Tambah Katalog Helm';
+                document.getElementById('prod-id').value = '';
+                populateCategorySelect();
+                preview.src = 'https://placehold.co/240x200/1a1a1a/f97316?text=Foto+Helm';
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (file.size > 2 * 1024 * 1024) {
+                showToast('Ukuran gambar maksimal 2MB.', 'error');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = e => {
+                tempBase64Image = e.target.result;
+                document.getElementById('prod-img-preview').src = tempBase64Image;
+                document.getElementById('prod-img-url').value = '';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleUrlPreview(url) {
+            const trimmed = url.trim();
+            if (trimmed !== '') {
+                tempBase64Image = trimmed;
+                document.getElementById('prod-img-preview').src = trimmed;
+            }
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            if (!requireAdmin()) return;
+            const id = document.getElementById('prod-id').value;
+            const name = document.getElementById('prod-name').value.trim();
+            const selectCat = document.getElementById('prod-category-select').value;
+            const customCat = document.getElementById('prod-category-custom').value.trim();
+            const category = selectCat === '__custom__' ? customCat : selectCat;
+            const price = parseInt(document.getElementById('prod-price').value, 10);
+            const desc = document.getElementById('prod-desc').value.trim();
+            const image = tempBase64Image || 'https://placehold.co/500x400/1a1a1a/f97316?text=Foto+Helm';
+
+            if (!category) {
+                showToast('Mohon pilih atau ketik kategori helm.', 'error');
+                return;
+            }
+            if (!categories.includes(category)) {
+                categories.push(category);
+            }
+
+            if (id) {
+                const idx = products.findIndex(p => p.id === id);
+                if (idx !== -1) {
+                    products[idx] = { ...products[idx], name, category, price, desc, image };
+                    showToast(`Produk "${name}" berhasil diperbarui!`);
+                }
+            } else {
+                products.unshift({
+                    id: 'helm-' + Date.now(),
+                    name,
+                    category,
+                    price,
+                    desc,
+                    image
+                });
+                showToast(`Helm baru "${name}" berhasil ditambahkan!`);
+            }
+
+            saveData();
+            closeProductModal();
+            renderAdminDashboard();
+            renderCategoryFilters();
+            renderProducts();
+            renderCartDrawer();
+        }
+
+        function deleteProduct(productId) {
+            if (!requireAdmin()) return;
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+            products = products.filter(item => item.id !== productId);
+            saveData();
+            syncCartWithProducts();
+            renderAdminDashboard();
+            renderCategoryFilters();
+            renderProducts();
+            renderCartDrawer();
+            showToast(`Produk "${p.name}" telah dihapus.`);
+        }
+
+        // ==========================================
+        // INIT
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            applyBrandLogo();
+            applyStoreSettings();
+            updateAdminUIState();
+            renderCategoryFilters();
+            renderProducts();
+            renderTestimonials();
+            syncCartWithProducts();
+            updateCartBadge();
+        });
+    </script>
+</body>
+</html>
